@@ -1,0 +1,13 @@
+server:
+  port: 0
+
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      group-id: product-created-events
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.appsdeveloperblog.ws.emailnotificationmicroservice.service.ProductCreatedEvent
